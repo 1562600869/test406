@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提交记录 - CodeArena</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">⚡</span>
+                <a href="/" class="brand-name">CodeArena</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">题目列表</a>
+                <a href="/submissions" class="nav-link active">提交记录</a>
+                <a href="/ranking" class="nav-link">排行榜</a>
+            </div>
+            <div class="nav-user">
+                <input type="text" id="username-input" placeholder="输入用户名" class="username-input">
+                <span id="user-status" class="user-status"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>我的提交记录</h1>
+            <p class="page-desc">查看你的所有提交历史</p>
+        </div>
+
+        <div class="submissions-table-container">
+            <table class="submissions-table">
+                <thead>
+                    <tr>
+                        <th width="80">提交ID</th>
+                        <th width="100">状态</th>
+                        <th>题目</th>
+                        <th width="120">执行时间</th>
+                        <th width="180">提交时间</th>
+                        <th width="100">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="submissions-tbody">
+                    <tr>
+                        <td colspan="6" class="loading-cell">加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="code-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>提交代码详情</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <pre id="modal-code" class="modal-code"></pre>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 CodeArena - 在线编程挑战与竞技平台</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initUsername();
+            loadSubmissions();
+        });
+    </script>
+</body>
+</html>

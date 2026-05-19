@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题目详情 - CodeArena</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">⚡</span>
+                <a href="/" class="brand-name">CodeArena</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">题目列表</a>
+                <a href="/submissions" class="nav-link">提交记录</a>
+                <a href="/ranking" class="nav-link">排行榜</a>
+            </div>
+            <div class="nav-user">
+                <input type="text" id="username-input" placeholder="输入用户名" class="username-input">
+                <span id="user-status" class="user-status"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="problem-layout">
+            <div class="problem-left">
+                <div class="problem-header">
+                    <div class="problem-title-row">
+                        <h1 id="problem-title">加载中...</h1>
+                        <span id="problem-difficulty" class="difficulty-badge">简单</span>
+                    </div>
+                    <div class="problem-meta">
+                        <span id="problem-id" class="meta-item">#0</span>
+                        <span id="problem-time" class="meta-item">⏱ 1秒</span>
+                        <span id="problem-memory" class="meta-item">💾 128MB</span>
+                    </div>
+                    <div id="problem-tags" class="problem-tags"></div>
+                </div>
+
+                <div class="problem-description">
+                    <h3>题目描述</h3>
+                    <pre id="problem-desc"></pre>
+                </div>
+
+                <div class="problem-tabs">
+                    <button class="tab-btn active" data-tab="testcase">测试用例</button>
+                    <button class="tab-btn" data-tab="discussion">讨论区</button>
+                </div>
+
+                <div id="testcase-tab" class="tab-content active">
+                    <div class="testcase-info">
+                        <p>本题共 <span id="testcase-count">0</span> 个测试用例，全部通过才算 AC</p>
+                    </div>
+                </div>
+
+                <div id="discussion-tab" class="tab-content">
+                    <div id="discussion-content">
+                        <div class="discussion-locked">
+                            <div class="lock-icon">🔒</div>
+                            <p>请先通过本题才能查看讨论区</p>
+                        </div>
+                    </div>
+                    <div id="discussion-form" class="discussion-form" style="display: none;">
+                        <textarea id="discussion-input" placeholder="分享你的解题思路..." rows="3"></textarea>
+                        <button id="post-discussion" class="btn btn-primary">发布讨论</button>
+                    </div>
+                    <div id="discussion-list" class="discussion-list"></div>
+                </div>
+            </div>
+
+            <div class="problem-right">
+                <div class="editor-header">
+                    <span class="editor-label">Python 代码编辑器</span>
+                    <div class="editor-actions">
+                        <button id="reset-code" class="btn btn-secondary">重置</button>
+                        <button id="submit-code" class="btn btn-primary">提交代码</button>
+                    </div>
+                </div>
+                
+                <div class="code-editor-container">
+                    <div id="line-numbers" class="line-numbers">1</div>
+                    <textarea id="code-editor" class="code-editor" spellcheck="false" placeholder="在此输入你的Python代码...">class Solution:
+    def solve(self):
+        pass
+</textarea>
+                </div>
+
+                <div class="result-panel">
+                    <div class="result-header">
+                        <span>判题结果</span>
+                        <span id="result-status" class="result-status"></span>
+                    </div>
+                    <div id="result-content" class="result-content">
+                        <p class="placeholder">点击"提交代码"按钮运行你的代码</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 CodeArena - 在线编程挑战与竞技平台</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initUsername();
+            initProblemPage();
+        });
+    </script>
+</body>
+</html>

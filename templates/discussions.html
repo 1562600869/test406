@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讨论区 - CodeArena</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">⚡</span>
+                <a href="/" class="brand-name">CodeArena</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">题目列表</a>
+                <a href="/submissions" class="nav-link">提交记录</a>
+                <a href="/ranking" class="nav-link">排行榜</a>
+            </div>
+            <div class="nav-user">
+                <input type="text" id="username-input" placeholder="输入用户名" class="username-input">
+                <span id="user-status" class="user-status"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>讨论区</h1>
+            <p class="page-desc">与其他开发者交流解题思路</p>
+        </div>
+
+        <div class="discussion-container">
+            <p class="info-text">请在题目详情页查看对应题目的讨论区</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 CodeArena - 在线编程挑战与竞技平台</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initUsername();
+        });
+    </script>
+</body>
+</html>

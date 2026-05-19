@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>排行榜 - CodeArena</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">⚡</span>
+                <a href="/" class="brand-name">CodeArena</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">题目列表</a>
+                <a href="/submissions" class="nav-link">提交记录</a>
+                <a href="/ranking" class="nav-link active">排行榜</a>
+            </div>
+            <div class="nav-user">
+                <input type="text" id="username-input" placeholder="输入用户名" class="username-input">
+                <span id="user-status" class="user-status"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>积分排行榜</h1>
+            <p class="page-desc">看看谁是最强的编程选手！</p>
+        </div>
+
+        <div class="ranking-table-container">
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th width="80">排名</th>
+                        <th>用户名</th>
+                        <th width="120">AC题目数</th>
+                        <th width="180">最后AC时间</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-tbody">
+                    <tr>
+                        <td colspan="4" class="loading-cell">加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 CodeArena - 在线编程挑战与竞技平台</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initUsername();
+            loadRanking();
+        });
+    </script>
+</body>
+</html>
